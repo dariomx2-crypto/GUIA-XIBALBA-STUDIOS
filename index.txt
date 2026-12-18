@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guía Xibalbá Estudios</title>
+<meta name="claude:search" content="Bilingual neighborhood guide for guests of a furnished apartment in the north of Mérida, Yucatán. Lists nearby laundries, pharmacies, taco stands, cafés, supermarkets, malls, banks, gas stations, clinics and parks with walking or driving time, hours and a Google Maps link. Opens with a radar-style diagram of what is around, in deep cenote green with coral accents. Also works as a welcome guide or area map for an Airbnb.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0d1716);--ink:light-dark(#14201f,#e9efed);--mut:light-dark(#566461,#9db0ac);--jade:#0d4d4b;--jade2:light-dark(#e4efec,#15302e);--coral:#ef5b3a;--card:light-dark(#fff,#13221f);--line:light-dark(#dfe6e3,#24403c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--jade);color:#f2f7f5}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(16px,3vw,32px)}
+.brand{font:600 17px Outfit,sans-serif;letter-spacing:.01em;opacity:.9}
+.lang{display:flex;border:1px solid #ffffff55;border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:10px 16px;font:600 14px Inter,sans-serif;min-height:44px;box-sizing:border-box;display:flex;align-items:center}
+.lang button[aria-pressed=true]{background:#f2f7f5;color:var(--jade)}
+.lang button:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}
+h1{font-size:clamp(34px,5.4vw,52px);color:#fff}
+.sub{color:#cfe3de;font-size:17px;margin:14px 0 24px;max-width:34em}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fig{background:#ffffff14;border-radius:14px;padding:12px 14px}
+.fig b{display:block;font:700 clamp(22px,3vw,30px)/1.1 Outfit,sans-serif;color:#fff}
+.fig span{font-size:13px;color:#cfe3de}
+#radar{width:100%;aspect-ratio:1/1;max-height:560px;display:block}
+#radar text{font-family:Inter,sans-serif}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:8px;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:10px 14px;border-radius:999px;background:var(--jade2);min-height:44px;display:flex;align-items:center;gap:8px}
+nav a i,.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+nav a:focus-visible,.it a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+section{margin-top:clamp(28px,4vw,48px)}
+section h2{font-size:clamp(24px,3vw,32px);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+section h2 .dot{width:14px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.it .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.it a{font-weight:600;font-size:17px;text-decoration:none;line-height:1.3}
+.it a:hover{text-decoration:underline}
+.it a::after{content:" ↗";color:var(--mut);font-weight:400;font-size:14px}
+.pill{flex:none;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--jade2);white-space:nowrap}
+.pill.car{background:transparent;border:1px solid var(--line)}
+.hr{font-size:14px;color:var(--mut)}
+.nt{font-size:15px}
+.fs{font-size:14px;color:var(--coral);font-weight:600}
+.alert{background:var(--jade2);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.alert b{font:700 28px Outfit,sans-serif;color:var(--coral)}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line);margin-top:40px}
+@media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}#radar{max-height:440px}}
+@media(max-width:420px){.figs{grid-template-columns:minmax(0,1fr)}.fig{display:flex;align-items:baseline;gap:10px}.fig b{display:inline}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div class="brand">Xibalbá Estudios · Mérida</div>
+   <div class="lang" role="group" aria-label="Idioma / Language">
+    <button id="b-es" type="button" aria-pressed="true">Español</button>
+    <button id="b-en" type="button" aria-pressed="false">English</button>
+   </div>
+  </div>
+  <div class="hero">
+   <div>
+    <h1 data-es="Todo lo que necesitas, a unas cuadras" data-en="Everything you need, a few blocks away">Todo lo que necesitas, a unas cuadras</h1>
+    <p class="sub" data-es="Francisco de Montejo es una colonia tranquila del norte de Mérida. Lavandería, farmacia, panadería y tacos están a menos de 5 minutos caminando; Costco y las plazas grandes, a unos minutos en auto." data-en="Francisco de Montejo is a quiet neighborhood in north Mérida. Laundry, pharmacy, bakery and tacos are under a 5-minute walk; Costco and the big malls are a short drive.">Francisco de Montejo es una colonia tranquila del norte de Mérida. Lavandería, farmacia, panadería y tacos están a menos de 5 minutos caminando; Costco y las plazas grandes, a unos minutos en auto.</p>
+    <div class="figs">
+     <div class="fig"><b data-es="7 min" data-en="7 min">7 min</b><span data-es="a Costco en auto" data-en="to Costco by car">a Costco en auto</span></div>
+     <div class="fig"><b data-es="8 min" data-en="8 min">8 min</b><span data-es="al Walmart más cercano" data-en="to the closest Walmart">al Walmart más cercano</span></div>
+     <div class="fig"><b>9.5 km</b><span data-es="al centro, unos 30 min" data-en="to downtown, about 30 min">al centro, unos 30 min</span></div>
+    </div>
+   </div>
+   <svg id="radar" role="img" aria-label="Diagrama de lo que hay alrededor del alojamiento / Diagram of what is around the apartment"></svg>
+  </div>
+ </div>
+</header>
+<nav class="scroll" id="nav" aria-label="Categorías / Categories"></nav>
+<main class="band" style="padding-top:8px">
+ <div class="wrap" id="list"></div>
+ <div class="wrap">
+  <section>
+   <div class="alert">
+    <b>911</b>
+    <div style="flex:1 1 260px">
+     <div style="font-weight:600" data-es="Emergencias en todo México" data-en="Emergencies anywhere in Mexico">Emergencias en todo México</div>
+     <div class="nt" data-es="Policía, ambulancia y bomberos. Para una urgencia médica privada, los hospitales Faro del Mayab y Star Médica atienden las 24 horas (ver Salud)." data-en="Police, ambulance and fire. For private emergency care, Faro del Mayab and Star Médica hospitals are open 24 hours (see Health).">Policía, ambulancia y bomberos. Para una urgencia médica privada, los hospitales Faro del Mayab y Star Médica atienden las 24 horas (ver Salud).</div>
+    </div>
+   </div>
+  </section>
+ </div>
+</main>
+<footer class="band">
+ <div class="wrap" data-es="Distancias aproximadas desde el alojamiento: a pie, en línea recta más un margen; en auto, según Google Maps (≈ es estimado). Horarios de Google Maps, revisados el 18 de diciembre de 2026. Pueden cambiar, sobre todo en días festivos: confirma antes de ir." data-en="Approximate distances from the apartment: walking times are estimated from straight-line distance; driving times are from Google Maps (≈ means estimated). Hours from Google Maps, checked December 18, 2026. They can change, especially on holidays, so check before you go.">Distancias aproximadas desde el alojamiento: a pie, en línea recta más un margen; en auto, según Google Maps (≈ es estimado). Horarios de Google Maps, revisados el 18 de diciembre de 2026. Pueden cambiar, sobre todo en días festivos: confirma antes de ir.</div>
+</footer>
+<script>
+{
+const P=[{"c": "lav", "n": "Digital Montejo Laundry", "x": -2, "y": 10, "m": 10, "p": "ChIJI1vrGUh0Vo8RGNc84mmsWmo", "h": "Lun–Dom 7:00–21:00", "es": "Autoservicio o por encargo el mismo día. Acepta tarjeta.", "en": "Self-service or same-day drop-off. Cards accepted.", "fes": "", "fen": "", "car": null, "lab": "Lavandería", "q": "Digital Montejo Laundry"}, {"c": "lav", "n": "Ecoclean", "x": -66, "y": 55, "m": 86, "p": "ChIJ3cyXP0h0Vo8REQ6-gNglyN4", "h": "Lun–Sáb 8:00–20:00", "es": "Autoservicio, por encargo y tintorería.", "en": "Self-service, drop-off and dry cleaning.", "fes": "Cerrado 24 y 25 dic.", "fen": "Closed Dec 24–25.", "car": null, "lab": null, "q": "Ecoclean"}, {"c": "lav", "n": "Live Clean", "x": 180, "y": -5, "m": 180, "p": "ChIJMZA-kzd0Vo8RUa0bT83q4CA", "h": "Lun–Vie 8:30–19:00 · Sáb 10:00–14:00", "es": "Lavado y planchado; también lavan hamacas.", "en": "Wash and iron service; they also wash hammocks.", "fes": "Cerrado 24–25 dic y 31 dic–1 ene.", "fen": "Closed Dec 24–25 and Dec 31–Jan 1.", "car": null, "lab": null, "q": "Live Clean"}, {"c": "lav", "n": "Fast Wash and Clean", "x": -401, "y": -309, "m": 506, "p": "ChIJgwgYzmh1Vo8R8aVCgTE8zfs", "h": "Lun–Vie 8:00–19:00 · Sáb 8:00–14:00", "es": "Tintorería y planchado exprés; recogen y entregan a domicilio.", "en": "Dry cleaning and express ironing; pickup and delivery.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Fast Wash and Clean"}, {"c": "lav", "n": "Lavamer Montejo", "x": -458, "y": -992, "m": 1093, "p": "ChIJ24LF2EN0Vo8RNFjDhkpZgRU", "h": "Lun–Sáb 7:00–20:30 · Dom 7:00–19:30", "es": "Autoservicio amplio, con estacionamiento.", "en": "Large self-service laundromat with parking.", "fes": "24 y 31 dic 7:00–15:00; cerrado 25 dic y 1 ene.", "fen": "Dec 24 & 31 7:00–15:00; closed Dec 25 & Jan 1.", "car": null, "lab": null, "q": "Lavamer Montejo"}, {"c": "far", "n": "Farmacias Similares", "x": -25, "y": 124, "m": 126, "p": "ChIJE-QpBwB1Vo8R5nZbtq-ptVw", "h": "Lun–Sáb 7:00–22:00 · Dom 9:00–21:00", "es": "La más cercana.", "en": "The closest one.", "fes": "", "fen": "", "car": null, "lab": "Farmacia", "q": "Farmacia Similares Francisco de Montejo"}, {"c": "far", "n": "Farmacias Bazar", "x": -258, "y": -440, "m": 510, "p": "ChIJ9_GB-EZ0Vo8RHxh1jSjK2eY", "h": "Lun–Dom 7:00–22:00", "es": "Sobre la Calle 50.", "en": "On Calle 50.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Farmacias Bazar"}, {"c": "far", "n": "Farmacias Yza La Capilla", "x": -397, "y": -250, "m": 469, "p": "ChIJGzvuK5x1Vo8RRKwbabF6UIc", "h": "24 h", "es": "Abierta toda la noche.", "en": "Open all night.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Farmacias Yza La Capilla"}, {"c": "far", "n": "Farmacias del Ahorro", "x": 197, "y": 568, "m": 601, "p": "ChIJrdW-4vZ1Vo8RXNu-Wcmalv4", "h": "24 h", "es": "Abierta toda la noche.", "en": "Open all night.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Farmacias del Ahorro"}, {"c": "far", "n": "Farmacias Guadalajara", "x": 204, "y": -864, "m": 888, "p": "ChIJ_yJJsqB1Vo8RSuFtpBt6WVA", "h": "24 h", "es": "Grande, con servicio a domicilio.", "en": "Large store with delivery.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Farmacias Guadalajara"}, {"c": "tac", "n": "Taquería La Roca del Amigo Fredy", "x": -99, "y": -79, "m": 127, "p": "ChIJ8UBBHZd1Vo8R5dctABbWEiE", "h": "", "es": "Tacos de la casa a la vuelta.", "en": "Neighborhood tacos just around the corner.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Taquería La Roca del Amigo Fredy"}, {"c": "tac", "n": "Tacos de Canasta ¡Llegaste Tarde!", "x": 37, "y": -450, "m": 452, "p": "ChIJ2RICKL91Vo8RTGQ6-dcaPP0", "h": "Lun–Mié y Vie–Dom 8:30–12:00", "es": "Tacos de canasta estilo CDMX; temprano, se acaban.", "en": "Mexico City–style basket tacos; go early, they sell out.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Tacos de Canasta ¡Llegaste Tarde!"}, {"c": "tac", "n": "Los de Siempre Taquería", "x": 613, "y": 541, "m": 818, "p": "ChIJJwcwsOZ1Vo8RW94sp_8oZLo", "h": "Lun–Mié 13:00–1:00 · Jue 12:00–1:00 · Vie 13:00–2:00 · Sáb 12:00–2:00 · Dom 11:00–1:00", "es": "Al pastor, gringas y 12 salsas. La opción de noche (4.9★).", "en": "Al pastor, gringas and 12 salsas. The late-night pick (4.9★).", "fes": "", "fen": "", "car": null, "lab": "Tacos", "q": "Los de Siempre Taquería"}, {"c": "tac", "n": "La Roka", "x": 211, "y": -1041, "m": 1062, "p": "ChIJdxh1Dj90Vo8RM-aru_XnoLE", "h": "Lun–Vie 5:30–13:00 · Sáb–Dom 4:30–14:00", "es": "Cochinita y lechón para desayunar; muy popular (más de 2,000 reseñas).", "en": "Cochinita pibil and roast pork for breakfast; very popular (2,000+ reviews).", "fes": "", "fen": "", "car": null, "lab": null, "q": "La Roka"}, {"c": "tac", "n": "Taquería La Virgen de Tetiz", "x": 186, "y": -1165, "m": 1180, "p": "ChIJ16C2oz90Vo8RY96OrIW9JUY", "h": "Mar–Dom 6:30–13:00", "es": "Desayunos yucatecos y tacos de camarón.", "en": "Yucatecan breakfast and shrimp tacos.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Taquería La Virgen de Tetiz"}, {"c": "caf", "n": "Pan Montejo", "x": -28, "y": 4, "m": 28, "p": "ChIJdejGFkh0Vo8RWkvDgBiZg0k", "h": "Lun–Vie 7:00–20:00 · Sáb 7:00–19:00 · Dom 7:00–15:00", "es": "Pan dulce yucateco desde 1956, para llevar.", "en": "Traditional Yucatecan sweet bread since 1956, to go.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Pan Montejo Francisco de Montejo"}, {"c": "caf", "n": "Soma Panadería", "x": -71, "y": 7, "m": 71, "p": "ChIJB_ZzjE91Vo8RsjOhg_eWFQM", "h": "", "es": "Panadería gourmet: croissants y lattes.", "en": "Artisan bakery: croissants and lattes.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Soma Panadería"}, {"c": "caf", "n": "La Barrita", "x": -118, "y": -129, "m": 175, "p": "ChIJrYL12Ed0Vo8RVAMMAa51vMk", "h": "Lun–Dom 8:00–21:45", "es": "Desayunos, jugos y postres; con aire acondicionado y personal que habla inglés.", "en": "Breakfast, juices and desserts; air-conditioned, English-speaking staff.", "fes": "", "fen": "", "car": null, "lab": "Café", "q": "La Barrita"}, {"c": "caf", "n": "Zapote Café", "x": 58, "y": 147, "m": 158, "p": "ChIJi9Co2_R1Vo8RrghscydPLe4", "h": "", "es": "Café de barrio a dos cuadras.", "en": "Neighborhood coffee two blocks away.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Zapote Café"}, {"c": "caf", "n": "L’Station Coffee & Food", "x": 44, "y": 389, "m": 391, "p": "ChIJK36M4El0Vo8RFECp0BiXsC0", "h": "Mar–Sáb 8:00–13:00", "es": "Tranquilo, bueno para trabajar con laptop.", "en": "Quiet, good for working on a laptop.", "fes": "", "fen": "", "car": null, "lab": null, "q": "L’Station Coffee & Food"}, {"c": "caf", "n": "Más Allá Panadería", "x": -437, "y": -237, "m": 497, "p": "ChIJvaaYVep1Vo8RQYmVbXKxMp0", "h": "Lun y Mié–Dom 8:00–15:00", "es": "Pan de masa madre, bagels y sándwiches.", "en": "Sourdough, bagels and sandwiches.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Más Allá Panadería"}, {"c": "caf", "n": "The Italian Coffee", "x": 307, "y": -537, "m": 619, "p": "ChIJTZi2Ajl0Vo8R-5EMJwGOgPM", "h": "", "es": "Cadena de café con amplio horario.", "en": "Coffee chain, long hours.", "fes": "", "fen": "", "car": null, "lab": null, "q": "The Italian Coffee Calle 51 Francisco de Montejo"}, {"c": "caf", "n": "Kopi Luwak Café-bistro", "x": -807, "y": 75, "m": 810, "p": "ChIJAy7o5Rx1Vo8RgKaNGYQh1fY", "h": "Mar–Dom 8:00–14:00", "es": "Brunch con terraza; chilaquiles y crepas.", "en": "Brunch with a terrace; chilaquiles and crepes.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Kopi Luwak Café-bistro"}, {"c": "caf", "n": "La Mayuquita", "x": 238, "y": -772, "m": 808, "p": "ChIJnYOgvbJ1Vo8R8UbldWdYCPI", "h": "Lun–Vie 7:00–21:00 · Sáb 7:00–20:00", "es": "Panadería tradicional desde 1940.", "en": "Traditional bakery since 1940.", "fes": "", "fen": "", "car": null, "lab": null, "q": "La Mayuquita"}, {"c": "caf", "n": "Nítido Café", "x": 159, "y": -1241, "m": 1251, "p": "ChIJL-8dbwB1Vo8RgFY5xQzUu5Y", "h": "Lun–Sáb 7:30–22:00 · Dom 8:00–15:00", "es": "Café de especialidad y cocina, con terraza.", "en": "Specialty coffee and kitchen, rooftop seating.", "fes": "24 y 31 dic hasta 19:00; cerrado 25 dic y 1 ene.", "fen": "Dec 24 & 31 until 19:00; closed Dec 25 & Jan 1.", "car": null, "lab": null, "q": "Nítido Cafetería Francisco de Montejo"}, {"c": "sup", "n": "Bodega Aurrera", "x": 431, "y": -400, "m": 588, "p": "ChIJG8ebV491Vo8RTsySIXck0DY", "h": "", "es": "El súper grande más cercano, caminando.", "en": "Closest big supermarket on foot.", "fes": "", "fen": "", "car": null, "lab": "Bodega Aurrera", "q": "Bodega Aurrera"}, {"c": "sup", "n": "OXXO", "x": -395, "y": -841, "m": 929, "p": "ChIJUb7_UEF0Vo8RbDPnLx57wOY", "h": "24 h", "es": "Tienda de conveniencia: bebidas, snacks, recargas.", "en": "Convenience store: drinks, snacks, phone top-ups.", "fes": "", "fen": "", "car": null, "lab": null, "q": "OXXO Fco. de Mont. II"}, {"c": "sup", "n": "Súper Akí", "x": -350, "y": -871, "m": 939, "p": "ChIJyXznTkF0Vo8RUoii-IWSGKM", "h": "Lun–Sáb 6:30–22:00 · Dom 7:00–22:00", "es": "Súper yucateco: frutas, carnes frías, básicos.", "en": "Local supermarket: produce, deli, basics.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Súper Akí Francisco de Montejo"}, {"c": "sup", "n": "Chedraui Selecto", "x": 1490, "y": -527, "m": 1580, "p": "ChIJ6eEiJiR0Vo8RbVpD4sQkC3k", "h": "Lun–Dom 7:00–23:00", "es": "Súper de lujo: vinos, quesos y productos importados.", "en": "Upscale supermarket: wine, cheese, imported goods.", "fes": "", "fen": "", "car": "≈ 7 min en auto", "lab": null, "q": "Chedraui Selecto"}, {"c": "sup", "n": "Costco", "x": 1541, "y": 270, "m": 1564, "p": "ChIJ34y-g6h2Vo8RnKSwXsav6m8", "h": "Lun–Vie 10:00–20:30 · Sáb 9:30–21:00 · Dom 10:00–20:00", "es": "Requiere membresía.", "en": "Membership required.", "fes": "", "fen": "", "car": "7 min en auto · 2.5 km", "lab": "Costco", "q": "Costco"}, {"c": "sup", "n": "Walmart Montejo Plaza", "x": 1270, "y": 739, "m": 1469, "p": "ChIJpXnNbAB1Vo8Rr9uDWlha3Cg", "h": "Lun–Dom 7:00–22:00", "es": "El Walmart más cercano; tienda compacta.", "en": "Closest Walmart; a smaller store.", "fes": "", "fen": "", "car": "8 min en auto · 2.6 km", "lab": "Walmart", "q": "Walmart Montejo Plaza"}, {"c": "sup", "n": "Sam’s Club", "x": 2029, "y": -1084, "m": 2300, "p": "ChIJNSoBgCB0Vo8RHi4dPILNT0k", "h": "Lun–Dom 8:00–22:00", "es": "Requiere membresía.", "en": "Membership required.", "fes": "", "fen": "", "car": "≈ 9 min en auto", "lab": null, "q": "Sam’s Club"}, {"c": "sup", "n": "Walmart (Calle 30)", "x": 4188, "y": 452, "m": 4212, "p": "ChIJB3V7_bB2Vo8RDlY2PBLdS3s", "h": "Lun–Dom 7:00–22:00", "es": "Walmart grande, con electrónica y hogar.", "en": "Full-size Walmart, electronics and home.", "fes": "", "fen": "", "car": "9 min en auto · 5.5 km", "lab": null, "q": "Walmart Calle 30 185 Mérida"}, {"c": "pla", "n": "Plaza Montejo", "x": -397, "y": -794, "m": 888, "p": "ChIJhXmPUUF0Vo8RplSQ5etHEh4", "h": "", "es": "Plaza de barrio sobre la Calle 50.", "en": "Small neighborhood strip on Calle 50.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Plaza Montejo"}, {"c": "pla", "n": "Plaza Vía", "x": 775, "y": 491, "m": 917, "p": "ChIJjxs5fDF0Vo8RhhJ3RAWCOBw", "h": "Lun–Dom 9:00–19:00", "es": "Plaza pequeña con servicios.", "en": "Small plaza with services.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Plaza Vía"}, {"c": "pla", "n": "Galerías Mérida", "x": 1404, "y": 481, "m": 1484, "p": "ChIJT0mev110Vo8R6_pO-duxuEc", "h": "Lun–Dom 11:00–21:00", "es": "Liverpool, cine con sillones y pista de hielo.", "en": "Liverpool department store, recliner cinema, ice rink.", "fes": "", "fen": "", "car": "≈ 8 min en auto", "lab": "Galerías", "q": "Galerías Mérida"}, {"c": "pla", "n": "The Harbor", "x": 1467, "y": 1221, "m": 1909, "p": "ChIJlSAfU9N1Vo8Rxn-ILi4SrnE", "h": "Lun–Dom 11:00–21:00", "es": "Cinépolis, Sephora, restaurantes y un lago para caminar.", "en": "Cinépolis, Sephora, restaurants and a lake walk.", "fes": "", "fen": "", "car": "≈ 8 min en auto", "lab": "The Harbor", "q": "The Harbor"}, {"c": "pla", "n": "Gran Plaza", "x": 2037, "y": -456, "m": 2087, "p": "ChIJy3dxEp92Vo8R0TvwnyRfHnc", "h": "Lun–Dom 10:00–21:30", "es": "Soriana, cine, área de comida y bancos.", "en": "Soriana supermarket, cinema, food court, banks.", "fes": "", "fen": "", "car": "≈ 8 min en auto", "lab": "Gran Plaza", "q": "Gran Plaza"}, {"c": "ban", "n": "Cajero Banorte", "x": 66, "y": 367, "m": 373, "p": "ChIJpQFKtcp1Vo8RzA2WICd0U3Q", "h": "", "es": "Cajero automático sobre la Calle 50.", "en": "ATM on Calle 50.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Cajero Banorte"}, {"c": "ban", "n": "BBVA", "x": 248, "y": -438, "m": 503, "p": "ChIJg7_4Zfx1Vo8R8550j4Bhovc", "h": "Lun–Vie 9:00–16:00", "es": "Sucursal con cajero.", "en": "Branch with ATM.", "fes": "", "fen": "", "car": null, "lab": null, "q": "BBVA Calle 42 299 Francisco de Montejo"}, {"c": "ban", "n": "Banorte", "x": 311, "y": -534, "m": 618, "p": "ChIJKZrYqrd1Vo8RmtdV3O_5BPQ", "h": "Lun–Vie 8:30–16:00", "es": "Sucursal con cajero.", "en": "Branch with ATM.", "fes": "Cerrado 25 dic y 1 ene.", "fen": "Closed Dec 25 & Jan 1.", "car": null, "lab": null, "q": "Banorte Sucursal Francisco de Montejo"}, {"c": "ban", "n": "HSBC", "x": 428, "y": -522, "m": 675, "p": "ChIJFU8AABt0Vo8RgTqTiTfRLCs", "h": "Lun–Vie 9:00–16:00", "es": "En Plaza Altana, con cajero.", "en": "In Plaza Altana, with ATM.", "fes": "", "fen": "", "car": null, "lab": null, "q": "HSBC Plaza Altana Mérida"}, {"c": "gas", "n": "Pemex Calle 50", "x": -157, "y": -346, "m": 380, "p": "ChIJoWkOtEd0Vo8RTzvMb0hIUu4", "h": "24 h", "es": "", "en": "", "fes": "", "fen": "", "car": null, "lab": null, "q": "Pemex Calle 50"}, {"c": "gas", "n": "Pemex Calle 42", "x": 235, "y": -482, "m": 536, "p": "ChIJ1170hWx1Vo8Re6cIIUsAvyg", "h": "", "es": "Con autolavado.", "en": "Has a car wash.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Pemex Calle 42"}, {"c": "gas", "n": "G500", "x": -770, "y": 555, "m": 949, "p": "ChIJoXlt2U10Vo8RLJQoxkKQT3E", "h": "24 h", "es": "", "en": "", "fes": "", "fen": "", "car": null, "lab": null, "q": "G500"}, {"c": "gas", "n": "La Gas", "x": -1168, "y": -101, "m": 1172, "p": "ChIJZeFZeVB0Vo8Rc4v7TKst_Kw", "h": "24 h", "es": "Sobre el Periférico.", "en": "On the ring road.", "fes": "", "fen": "", "car": null, "lab": null, "q": "La Gas"}, {"c": "sal", "n": "Centro Médico Francisco de Montejo", "x": -244, "y": -528, "m": 582, "p": "ChIJG6o25UZ0Vo8RdZXp_6wo428", "h": "Lun–Sáb 6:30–22:00", "es": "Consulta médica; mejor con cita.", "en": "Doctor's office; appointment recommended.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Centro Médico Francisco de Montejo"}, {"c": "sal", "n": "Hospital Faro del Mayab (CHRISTUS MUGUERZA)", "x": 4432, "y": 998, "m": 4543, "p": "ChIJOZrzevZ2Vo8RRTnhI2OwFOA", "h": "24 h", "es": "Hospital privado con urgencias.", "en": "Private hospital with emergency room.", "fes": "", "fen": "", "car": "≈ 10 min en auto", "lab": null, "q": "Hospital Faro del Mayab (CHRISTUS MUGUERZA)"}, {"c": "sal", "n": "Hospital Star Médica", "x": 6171, "y": -2068, "m": 6508, "p": "ChIJzdg91SB3Vo8RspM7uHW6mME", "h": "24 h", "es": "Hospital privado con urgencias.", "en": "Private hospital with emergency room.", "fes": "", "fen": "", "car": "≈ 15 min en auto", "lab": null, "q": "Hospital Star Médica"}, {"c": "par", "n": "Parque La Rampa", "x": 269, "y": -54, "m": 274, "p": "ChIJVbMfeTd0Vo8RptL8uKt_jec", "h": "24 h", "es": "Juegos, cancha y pista para correr; se permiten perros.", "en": "Playground, soccer field and jogging path; dogs welcome.", "fes": "", "fen": "", "car": null, "lab": "Parque La Rampa", "q": "Parque La Rampa"}, {"c": "par", "n": "Parque de los Naranjos", "x": -83, "y": 285, "m": 297, "p": "ChIJuya9t0l0Vo8R5jkIxJ3miVA", "h": "24 h", "es": "Básquet, skate y juegos infantiles.", "en": "Basketball, skate area and playground.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Francisco De Montejo III Naranjos Park"}, {"c": "par", "n": "Parque La Capilla", "x": -530, "y": -266, "m": 593, "p": "ChIJRxEkyUV0Vo8Ra3dobcbL40s", "h": "24 h", "es": "Tranquilo; según visitantes, hay mercadito jueves y sábado en la noche.", "en": "Quiet; visitors mention a market on Thursday and Saturday evenings.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Parque La Capilla"}, {"c": "par", "n": "Los Paseos", "x": -889, "y": -55, "m": 891, "p": "ChIJZ7dUJPB1Vo8RU9vHOIlnbHw", "h": "24 h", "es": "Ciclovía, skate y área para perros.", "en": "Bike path, skate area and dog park.", "fes": "", "fen": "", "car": null, "lab": null, "q": "Los Paseos Francisco de Montejo"}, {"c": "ir", "n": "Gran Museo del Mundo Maya", "x": 1657, "y": -36, "m": 1657, "p": "ChIJv7QEjih0Vo8R_cUEnhtpHrk", "h": "Lun y Mié–Dom 9:00–16:30", "es": "Imperdible: unas 2 horas de visita. Cierra martes.", "en": "A must: plan about 2 hours. Closed Tuesdays.", "fes": "", "fen": "", "car": "≈ 7 min en auto", "lab": "Museo Maya", "q": "Gran Museo del Mundo Maya"}, {"c": "ir", "n": "Plaza Grande (Centro)", "x": 2154, "y": -7537, "m": 7839, "p": "ChIJw9QPPGJxVo8R4t89L2PCQto", "h": "24 h", "es": "Catedral, Palacio de Gobierno y vida nocturna del centro.", "en": "Cathedral, Government Palace and downtown nightlife.", "fes": "", "fen": "", "car": "≈ 30 min en auto · 9.5 km", "lab": null, "q": "Plaza Grande (Centro)"}, {"c": "ir", "n": "Aeropuerto de Mérida", "x": -1921, "y": -11206, "m": 11369, "p": "ChIJ1-pVRVhyVo8RXJBJMqoPEy4", "h": "", "es": "", "en": "", "fes": "", "fen": "", "car": "≈ 30–40 min en auto", "lab": null, "q": "Aeropuerto de Mérida"}];
+const C=[
+ ["lav","Lavanderías","Laundry","#2f7fd0"],
+ ["far","Farmacias","Pharmacies","#e0413a"],
+ ["tac","Tacos y antojitos","Tacos & local food","#f08a24"],
+ ["caf","Café y panaderías","Coffee & bakeries","#a0673f"],
+ ["sup","Súper y tiendas","Groceries & stores","#14958a"],
+ ["pla","Plazas comerciales","Shopping malls","#8b5fbf"],
+ ["ban","Bancos y cajeros","Banks & ATMs","#5d7f73"],
+ ["gas","Gasolineras","Gas stations","#7a7f86"],
+ ["sal","Salud","Health","#d23a78"],
+ ["par","Parques","Parks","#3f9a4f"],
+ ["ir","Para salir","Day trips & downtown","#0d4d4b"]
+];
+const col=Object.fromEntries(C.map(c=>[c[0],c[3]]));
+let L="es";
+try{L=localStorage.getItem("xib-lang")||((navigator.language||"es").startsWith("es")?"es":"en")}catch(e){L=(navigator.language||"es").startsWith("es")?"es":"en"}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const D={Lun:"Mon",Mar:"Tue",Mié:"Wed",Jue:"Thu",Vie:"Fri",Sáb:"Sat",Dom:"Sun"};
+const t12=s=>s.replace(/(\d{1,2}):(\d{2})/g,(m,h,mm)=>{h=+h%24;const ap=h<12?"am":"pm";const hh=h%12||12;return hh+(mm==="00"?"":":"+mm)+ap});
+function hrs(h){
+ if(!h)return "";
+ if(L==="es")return h==="24 h"?"Abierto 24 horas":h;
+ if(h==="24 h")return "Open 24 hours";
+ return t12(h.replace(/Lun|Mar|Mié|Jue|Vie|Sáb|Dom/g,d=>D[d]).replace(/ y /g," & "));
+}
+function dist(p){
+ if(p.car)return {t:L==="es"?p.car:p.car.replace("en auto","by car"),car:1};
+ const min=Math.max(1,Math.round(p.m*1.3/80));
+ const d=p.m<1000?(Math.max(50,Math.round(p.m/50)*50)+" m"):((p.m/1000).toFixed(1)+" km");
+ return {t:min+(L==="es"?" min a pie · ":" min walk · ")+d,car:0};
+}
+const url=p=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(p.q+" Mérida")+"&query_place_id="+encodeURIComponent(p.p);
+function render(){
+ document.documentElement.lang=L;
+ document.querySelectorAll("[data-es]").forEach(e=>e.textContent=e.dataset[L]);
+ document.getElementById("b-es").setAttribute("aria-pressed",L==="es");
+ document.getElementById("b-en").setAttribute("aria-pressed",L==="en");
+ document.getElementById("nav").innerHTML=C.map(c=>`<a href="#${c[0]}"><i style="background:${c[3]}"></i>${esc(L==="es"?c[1]:c[2])}</a>`).join("");
+ document.getElementById("list").innerHTML=C.map(c=>{
+  const items=P.filter(p=>p.c===c[0]).sort((a,b)=>a.m-b.m);
+  return `<section id="${c[0]}"><h2><span class="dot" style="background:${c[3]}"></span>${esc(L==="es"?c[1]:c[2])}</h2><div class="grid">`+items.map(p=>{
+   const d=dist(p),h=hrs(p.h),n=L==="es"?p.es:p.en,f=L==="es"?p.fes:p.fen;
+   return `<div class="it"><div class="hd"><a href="${esc(url(p))}" target="_blank" rel="noopener">${esc(p.n)}</a><span class="pill${d.car?" car":""}">${esc(d.t)}</span></div>${h?`<div class="hr">${esc(h)}</div>`:""}${n?`<div class="nt">${esc(n)}</div>`:""}${f?`<div class="fs">${esc(f)}</div>`:""}</div>`
+  }).join("")+`</div></section>`;
+ }).join("");
+ draw();
+}
+const svg=document.getElementById("radar");
+const MAX=2800;
+function draw(){
+ const W=svg.clientWidth||400,H=svg.clientHeight||W,cx=W/2,cy=H/2,R=Math.min(W,H)/2-14;
+ const fs=Math.max(12,Math.min(14,W/34));
+ const r=m=>Math.sqrt(Math.min(m,MAX)/MAX)*R;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ let s="";
+ const rings=[[250,"4 min"],[500,"8 min"],[1000,L==="es"?"15 min a pie":"15 min walk"],[2000,"2 km"]];
+ s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#ffffff0d"/>`;
+ rings.forEach(([m,l])=>{const rr=r(m);s+=`<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="#ffffff38" stroke-dasharray="3 4"/><text x="${cx+4}" y="${cy-rr-4}" fill="#cfe3de" font-size="${fs-1}">${esc(l)}</text>`});
+ s+=`<text x="${cx}" y="${cy-R+fs}" fill="#cfe3de" font-size="${fs}" text-anchor="middle" font-weight="600">N</text>`;
+ const far=P.filter(p=>p.m>MAX&&p.c!=="ir"||p.n.startsWith("Plaza Grande"));
+ P.forEach(p=>{
+  if(p.m>MAX)return;
+  const a=Math.atan2(p.y,p.x),rr=r(p.m),x=cx+Math.cos(a)*rr,y=cy-Math.sin(a)*rr;
+  s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${p.lab?6:4.5}" fill="${col[p.c]}" stroke="#0d4d4b" stroke-width="1.5"/>`;
+ });
+ const pc=P.find(p=>p.n.startsWith("Plaza Grande"));
+ {const a=Math.atan2(pc.y,pc.x),x=cx+Math.cos(a)*(R-2),y=cy-Math.sin(a)*(R-2);
+  s+=`<path d="M${x} ${y} l${(-Math.cos(a+0.4)*12).toFixed(1)} ${(Math.sin(a+0.4)*12).toFixed(1)} M${x} ${y} l${(-Math.cos(a-0.4)*12).toFixed(1)} ${(Math.sin(a-0.4)*12).toFixed(1)}" stroke="${"#ef5b3a"}" stroke-width="3" stroke-linecap="round"/>`;
+  s+=`<text x="${(x-6).toFixed(1)}" y="${(y-14).toFixed(1)}" fill="#fff" font-size="${fs}" font-weight="600" text-anchor="end">${L==="es"?"Centro 9.5 km":"Downtown 9.5 km"}</text>`;}
+ const placed=[];
+ P.filter(p=>p.lab&&p.m<=MAX).sort((a,b)=>a.m-b.m).forEach(p=>{
+  const a=Math.atan2(p.y,p.x),rr=r(p.m),x=cx+Math.cos(a)*rr,y=cy-Math.sin(a)*rr;
+  const right=Math.cos(a)>=-0.15;const lab=p.lab==="Lavandería"&&L==="en"?"Laundry":p.lab==="Farmacia"&&L==="en"?"Pharmacy":p.lab==="Museo Maya"&&L==="en"?"Maya Museum":p.lab==="Café"&&L==="en"?"Café":p.lab;
+  const w=lab.length*fs*0.56;let tx=right?x+9:x-9,ty=y+fs*0.35;
+  let tries=0;while(tries<8&&placed.some(b=>Math.abs(b.y-ty)<fs+2&&!(tx+(right?w:0)<b.x0||tx-(right?0:w)>b.x1))){ty+=(tries%2?-1:1)*(fs+3)*(tries+1);tries++}
+  if(tx+(right?w:0)>W-4){tx=x-9;}
+  const anc=(tx<x)?"end":"start";
+  placed.push({y:ty,x0:anc==="end"?tx-w:tx,x1:anc==="end"?tx:tx+w});
+  s+=`<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#fff" font-size="${fs}" font-weight="500" text-anchor="${anc}" paint-order="stroke" stroke="#0d4d4b" stroke-width="3">${esc(lab)}</text>`;
+ });
+ s+=`<circle cx="${cx}" cy="${cy}" r="13" fill="#ef5b3a" stroke="#fff" stroke-width="3"/><path d="M${cx-5} ${cy+4}v-5l5-4 5 4v5z" fill="#fff"/>`;
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+document.getElementById("b-es").addEventListener("click",()=>{L="es";try{localStorage.setItem("xib-lang",L)}catch(e){}render()});
+document.getElementById("b-en").addEventListener("click",()=>{L="en";try{localStorage.setItem("xib-lang",L)}catch(e){}render()});
+addEventListener("claude:export",e=>e.detail.setRows("#list",P.map(p=>({Categoría:(C.find(c=>c[0]===p.c)||[])[1],Lugar:p.n,Distancia:dist(p).t,Horario:hrs(p.h),Nota:L==="es"?p.es:p.en,Mapa:url(p)}))));
+render();
+}
+</script>
+</body>
+</html>
